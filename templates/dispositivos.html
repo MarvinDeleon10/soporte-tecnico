@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario IT | AlfaCorporacion</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap"
+        rel="stylesheet">
+    <!-- Material Symbols -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-main: #1e293b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .navbar-custom {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1rem;
+        }
+
+        .form-control:read-only {
+            background-color: #f1f5f9 !important;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border: none;
+            border-radius: 10px;
+            padding: 0.7rem 2rem;
+            font-weight: 600;
+        }
+
+        .table-modern {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .table-modern thead th {
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            padding: 0 1rem;
+        }
+
+        .table-modern tbody tr {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .table-modern tbody td {
+            padding: 1.2rem 1rem;
+            vertical-align: middle;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .bg-funcional {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .bg-mantenimiento {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .bg-danado {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar-custom mb-5">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h1 style="color: var(--primary-dark); margin: 0; font-weight: 800; font-size: 1.5rem;">
+                Soporte Técnico | AlfaCorporacion
+            </h1>
+            <a href="/" class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2 rounded-pill px-4">
+                <span class="material-symbols-rounded" style="font-size: 18px;">home</span>
+                Inicio
+            </a>
+        </div>
+    </nav>
+
+    <div class="container px-4">
+        <!-- FORMULARIO DE REGISTRO/EDICIÓN -->
+        <div class="glass-card" style="border-left: 6px solid var(--primary);">
+            <h5 id="form-title" class="fw-bold mb-4 d-flex align-items-center gap-2">
+                <span class="material-symbols-rounded text-primary">inventory_2</span>
+                Registro de Activo
+            </h5>
+
+            <div id="liveAlertPlaceholder"></div>
+            <form id="form-dispositivo" action="/agregar-dispositivo" method="post" class="row g-3">
+                <input type="hidden" name="dispositivo_id" id="input-id">
+
+                <div class="col-md-2">
+                    <label class="form-label">Tipo Equipo</label>
+                    <select name="tipo" id="input-tipo" class="form-select">
+                        <option value="Laptop">Laptop</option>
+                        <option value="Desktop">Desktop</option>
+                        <option value="Tablet">Tablet</option>
+                        <option value="Ticketera">Ticketera</option>
+                        <option value="Impresora">Impresora</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Marca</label>
+                    <input type="text" name="marca" id="input-marca" class="form-control" required>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Modelo</label>
+                    <input type="text" name="modelo" id="input-modelo" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Número de Serie</label>
+                    <input type="text" name="serie" id="input-serie" class="form-control" placeholder="SN-XXXX"
+                        required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Usuario Asignado</label>
+                    <input type="text" name="usuario" id="input-usuario" class="form-control" required>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Último Mantenimiento</label>
+                    <input type="date" name="ultimo_mantenimiento" id="input-mantenimiento" class="form-control"
+                        required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Empresa Cliente</label>
+                    <select name="empresa" id="select-empresa" class="form-select" required
+                        onchange="cambiarSucursales('select-empresa', 'select-sucursal')">
+                        <option value="" disabled selected>Seleccione Cliente...</option>
+                        <option value="AlfaCorporacion">AlfaCorporacion</option>
+                        <option value="EAcorporacion">EAcorporacion</option>
+                        <option value="Telenetwork">Telenetwork</option>
+                        <option value="Intellibox">Intellibox</option>
+                        <option value="Campo Argentino">Campo Argentino</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Sucursal</label>
+                    <select name="sucursal" id="select-sucursal" class="form-select" required>
+                        <option value="" disabled selected>Seleccione Sucursal...</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Estado Técnico</label>
+                    <select name="estado" id="input-estado" class="form-select">
+                        <option value="Funcional">Funcional</option>
+                        <option value="Mantenimiento">Mantenimiento</option>
+                        <option value="Dañado">Dañado</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label for="comentarios" class="form-label">
+                        <span class="material-symbols-rounded align-middle">notes</span>
+                        Comentarios y Observaciones Técnicas
+                    </label>
+                    <textarea class="form-control" id="comentarios" name="comentarios" rows="4"
+                        placeholder="Ej: Se realizó limpieza de ventiladores y cambio de pasta térmica."></textarea>
+                    <div class="form-text">Detalla cualquier anomalía o mantenimiento preventivo realizado.</div>
+                </div>
+
+                <div class="col-12 text-end mt-4 d-flex justify-content-end gap-2">
+                    <button type="button" id="btn-cancelar" class="btn btn-light" style="display: none;"
+                        onclick="resetearFormulario()">Cancelar Edición</button>
+                    <button type="submit" id="btn-submit" class="btn btn-primary px-5">Guardar Activo</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- FILTROS DE VISUALIZACIÓN POR SUCURSAL -->
+        <div class="glass-card mb-4" style="border-left: 6px solid #64748b; padding: 1.5rem;">
+            <div class="row align-items-center g-3">
+                <div class="col-md-auto">
+                    <h6 class="fw-bold mb-0 d-flex align-items-center gap-2">
+                        <span class="material-symbols-rounded">filter_list</span>
+                        Vista por Sucursal:
+                    </h6>
+                </div>
+                <div class="col-md-3">
+                    <select id="filtro-empresa" class="form-select form-select-sm"
+                        onchange="cambiarSucursales('filtro-empresa', 'filtro-sucursal'); filtrarTabla();">
+                        <option value="todos">Todas las Empresas</option>
+                        <option value="AlfaCorporacion">AlfaCorporacion</option>
+                        <option value="EAcorporacion">EAcorporacion</option>
+                        <option value="Telenetwork">Telenetwork</option>
+                        <option value="Intellibox">Intellibox</option>
+                        <option value="Campo Argentino">Campo Argentino</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select id="filtro-sucursal" class="form-select form-select-sm" onchange="filtrarTabla()">
+                        <option value="todas">Todas las Sucursales</option>
+                    </select>
+                </div>
+                <!-- BARRA DE BÚSQUEDA POR N° DE SERIE -->
+                <div class="col-md-3">
+                    <input type="text" id="buscar-serie" class="form-control form-control-sm"
+                        placeholder="🔍 Buscar por N° de Serie..." oninput="filtrarTabla()">
+                </div>
+                <div class="col-md text-end">
+                    <span id="contador-equipos" class="badge bg-dark rounded-pill px-3">Cargando inventario...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLA DE INVENTARIO -->
+        <div class="table-responsive">
+            <table class="table-modern">
+                <thead>
+                    <tr>
+                        <th>Activo / Marca</th>
+                        <th>N° Serie</th>
+                        <th>Responsable</th>
+                        <th>Mantenimiento</th>
+                        <th>Empresa / Sucursal</th>
+                        <th class="text-center">Estado</th>
+                        <th class="text-center">Notas</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-equipos">
+                    {% for e in equipos %}
+                    <tr data-empresa="{{ e.empresa }}" data-sucursal="{{ e.sucursal }}">
+                        <td>
+                            <div class="fw-bold">{{ e.marca }} {{ e.modelo }}</div>
+                            <div class="small text-muted">{{ e.tipo }}</div>
+                        </td>
+                        <td class="font-monospace small text-primary">{{ e.serie }}</td>
+                        <td>{{ e.usuario_asignado }}</td>
+                        <td class="small">{{ e.ultimo_mantenimiento }}</td>
+                        <td>
+                            <div class="fw-semibold small">{{ e.empresa }}</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">{{ e.sucursal }}</div>
+                        </td>
+                        <td class="text-center">
+                            <span
+                                class="status-badge {% if e.estado_tecnico == 'Funcional' %}bg-funcional{% elif e.estado_tecnico == 'Mantenimiento' %}bg-mantenimiento{% else %}bg-danado{% endif %}">
+                                {{ e.estado_tecnico }}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            {% if e.comentarios %}
+                            <button type="button" class="btn btn-sm btn-outline-info rounded-pill px-3"
+                                onclick="verComentario('{{ e.serie }}', `{{ e.comentarios }}`)">
+                                <span class="material-symbols-rounded align-middle"
+                                    style="font-size: 18px;">visibility</span>
+                            </button>
+                            {% else %}
+                            <span class="text-muted small">-</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-2">
+                                <button type="button" class="btn btn-outline-primary action-btn"
+                                    onclick="cargarEdicion('{{ e.id }}', '{{ e.tipo }}', '{{ e.marca }}', '{{ e.modelo }}', '{{ e.serie }}', '{{ e.usuario_asignado }}', '{{ e.ultimo_mantenimiento }}', '{{ e.empresa }}', '{{ e.sucursal }}', '{{ e.estado_tecnico }}', `{{ e.comentarios }}`)">
+                                    <span class="material-symbols-rounded" style="font-size: 18px;">edit</span>
+                                </button>
+                                <a href="/eliminar-dispositivo/{{ e.id }}" class="btn btn-outline-danger action-btn"
+                                    onclick="return confirm('¿Eliminar equipo?')">
+                                    <span class="material-symbols-rounded" style="font-size: 18px;">delete</span>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal para Ver Comentarios -->
+    <div class="modal fade" id="modalVerComentario" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 16px; border: none;">
+                <div class="modal-header border-0 pb-0">
+                    <h6 class="fw-bold mb-0">Observaciones: <span id="serieTitulo" class="text-primary"></span></h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="textoComentarioCompleto" style="white-space: pre-wrap; font-size: 0.9rem;"
+                        class="text-secondary mb-0"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sucursalesData = {
+            "AlfaCorporacion": ["San Salvador"],
+            "EAcorporacion": ["San Salvador"],
+            "Telenetwork": ["Marsella - DigiLife", "Mediterraneo - DigiLife", "Megapoli - DigiLife", "Plaza Real - DigiLife", "Sonsonate - DigiLife", "Villa Panamericana - DigiLife", "San Salvador - Telenetwork"],
+            "Intellibox": ["San Salvador"],
+            "Campo Argentino": ["San Salvador"]
+        };
+
+        function verComentario(serie, texto) {
+            document.getElementById('serieTitulo').innerText = serie;
+            document.getElementById('textoComentarioCompleto').innerText = texto;
+            new bootstrap.Modal(document.getElementById('modalVerComentario')).show();
+        }
+
+        document.getElementById('form-dispositivo').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const alertPlaceholder = document.getElementById('liveAlertPlaceholder');
+
+            try {
+                const response = await fetch('/agregar-dispositivo', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    window.location.reload();
+                } else {
+                    alertPlaceholder.innerHTML = `
+                    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center" role="alert">
+                        <span class="material-symbols-rounded me-2">error</span>
+                        <div>${result.message || 'Error al procesar el activo'}</div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>`;
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            } catch (error) {
+                console.error("Error de conexión:", error);
+            }
+        });
+
+        function cambiarSucursales(idEmpresaSelect, idSucursalSelect, preseleccion = null) {
+            const empresa = document.getElementById(idEmpresaSelect).value;
+            const sucursalSelect = document.getElementById(idSucursalSelect);
+            const esFiltro = (idSucursalSelect === 'filtro-sucursal');
+            const primerOpcion = esFiltro ? 'Todas las Sucursales' : 'Seleccione Sucursal...';
+            const primerValor = esFiltro ? 'todas' : '';
+
+            sucursalSelect.innerHTML = `<option value="${primerValor}">${primerOpcion}</option>`;
+            if (sucursalesData[empresa]) {
+                sucursalesData[empresa].forEach(s => {
+                    const opt = document.createElement("option");
+                    opt.value = s;
+                    opt.text = s;
+                    if (s === preseleccion) opt.selected = true;
+                    sucursalSelect.appendChild(opt);
+                });
+            }
+        }
+
+        function filtrarTabla() {
+            const empresaFiltro = document.getElementById("filtro-empresa").value;
+            const sucursalFiltro = document.getElementById("filtro-sucursal").value;
+            const serieBuscar = document.getElementById("buscar-serie").value.toLowerCase().trim();
+            const filas = document.querySelectorAll("#tabla-equipos tr");
+            let visibles = 0;
+
+            filas.forEach(fila => {
+                const emp = fila.getAttribute("data-empresa");
+                const suc = fila.getAttribute("data-sucursal");
+                const serie = fila.querySelector(".font-monospace")?.innerText.toLowerCase() || "";
+
+                const matchEmpresa = (empresaFiltro === "todos" || emp === empresaFiltro);
+                const matchSucursal = (sucursalFiltro === "todas" || suc === sucursalFiltro);
+                const matchSerie = (serieBuscar === "" || serie.includes(serieBuscar));
+
+                fila.style.display = (matchEmpresa && matchSucursal && matchSerie) ? "" : "none";
+                if (matchEmpresa && matchSucursal && matchSerie) visibles++;
+            });
+
+            document.getElementById("contador-equipos").innerText = `Mostrando ${visibles} activos`;
+        }
+
+        function cargarEdicion(id, tipo, marca, modelo, serie, usuario, mantenimiento, empresa, sucursal, estado, comentarios) {
+            document.getElementById("input-id").value = id;
+            document.getElementById("input-tipo").value = tipo;
+            document.getElementById("input-marca").value = marca;
+            document.getElementById("input-modelo").value = modelo;
+            document.getElementById("input-serie").value = serie;
+            document.getElementById("input-serie").readOnly = true;
+            document.getElementById("input-usuario").value = usuario;
+            document.getElementById("input-mantenimiento").value = mantenimiento;
+            document.getElementById("input-estado").value = estado;
+
+            const areaComentarios = document.getElementById("comentarios");
+            areaComentarios.value = (comentarios === 'None' || !comentarios) ? "" : comentarios;
+
+            const selectEmpresa = document.getElementById("select-empresa");
+            selectEmpresa.value = empresa;
+            cambiarSucursales('select-empresa', 'select-sucursal', sucursal);
+
+            const btnSubmit = document.getElementById("btn-submit");
+            const formTitle = document.getElementById("form-title");
+
+            formTitle.innerHTML = `<span class="material-symbols-rounded text-warning">edit_note</span> Modificando Activo: ${serie}`;
+            btnSubmit.innerText = "Actualizar Cambios";
+            btnSubmit.classList.remove("btn-primary");
+            btnSubmit.classList.add("btn-warning");
+
+            document.getElementById("btn-cancelar").style.display = "block";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetearFormulario() {
+            document.getElementById("form-dispositivo").reset();
+            document.getElementById("comentarios").value = "";
+            document.getElementById("input-id").value = "";
+            document.getElementById("input-serie").readOnly = false;
+            document.getElementById("form-title").innerHTML = `<span class="material-symbols-rounded text-primary">inventory_2</span> Registro de Activo`;
+            document.getElementById("btn-submit").innerText = "Guardar Activo";
+            document.getElementById("btn-submit").classList.replace("btn-warning", "btn-primary");
+            document.getElementById("btn-cancelar").style.display = "none";
+            document.getElementById("liveAlertPlaceholder").innerHTML = "";
+        }
+
+        window.onload = filtrarTabla;
+    </script>
+</body>
+
+</html>
